@@ -1,0 +1,30 @@
+{
+    "sourceFile": "backend/config/db.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1770353038979,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1770353907764,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n const db = mysql.createConnection({\n   host: \"localhost\",\n   user: \"root\",\n   password: \"\",\n-  database: \"produccion\"\n+  database: \"troqueles\"\n });\n \n db.connect(err => {\n   if (err) {\n"
+                },
+                {
+                    "date": 1770354325538,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,18 +1,14 @@\n-const mysql = require(\"mysql2\");\n+const mysql = require(\"mysql2/promise\");\n \n-const db = mysql.createConnection({\n+const pool = mysql.createPool({\n   host: \"localhost\",\n   user: \"root\",\n   password: \"\",\n-  database: \"troqueles\"\n+  database: \"troqueles\",\n+  waitForConnections: true,\n+  connectionLimit: 10,\n });\n \n-db.connect(err => {\n-  if (err) {\n-    console.error(\"Error DB:\", err);\n-    return;\n-  }\n-  console.log(\"MySQL conectado\");\n-});\n+console.log(\"MySQL conectado\");\n \n-module.exports = db;\n+module.exports = pool;\n"
+                },
+                {
+                    "date": 1770354925479,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,6 +9,7 @@\n   connectionLimit: 10,\n });\n \n console.log(\"MySQL conectado\");\n+console.log(\"JWT_SECRET:\", process.env.JWT_SECRET);\n \n module.exports = pool;\n"
+                }
+            ],
+            "date": 1770353038979,
+            "name": "Commit-0",
+            "content": "const mysql = require(\"mysql2\");\n\nconst db = mysql.createConnection({\n  host: \"localhost\",\n  user: \"root\",\n  password: \"\",\n  database: \"produccion\"\n});\n\ndb.connect(err => {\n  if (err) {\n    console.error(\"Error DB:\", err);\n    return;\n  }\n  console.log(\"MySQL conectado\");\n});\n\nmodule.exports = db;\n"
+        }
+    ]
+}

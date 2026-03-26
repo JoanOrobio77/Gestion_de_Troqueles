@@ -1,0 +1,26 @@
+{
+    "sourceFile": "backend/src/routes/auth.routes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1770352829552,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1770353197201,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,11 @@\n const express = require(\"express\");\n const router = express.Router();\n const bcrypt = require(\"bcryptjs\");\n const jwt = require(\"jsonwebtoken\");\n-const db = require(\"../config/db\"); // tu pool mysql2\n+const path = require(\"path\");\n+const db = require(path.join(__dirname, \"../config/db.js\"));\n+// tu pool mysql2\n \n // LOGIN\n router.post(\"/login\", async (req, res) => {\n   try {\n"
+                },
+                {
+                    "date": 1770353757084,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,10 @@\n const router = express.Router();\n const bcrypt = require(\"bcryptjs\");\n const jwt = require(\"jsonwebtoken\");\n const path = require(\"path\");\n-const db = require(path.join(__dirname, \"../config/db.js\"));\n+const db = require(path.join(__dirname, \"../../config/db.js\"));\n+\n // tu pool mysql2\n \n // LOGIN\n router.post(\"/login\", async (req, res) => {\n"
+                }
+            ],
+            "date": 1770352829552,
+            "name": "Commit-0",
+            "content": "const express = require(\"express\");\nconst router = express.Router();\nconst bcrypt = require(\"bcryptjs\");\nconst jwt = require(\"jsonwebtoken\");\nconst db = require(\"../config/db\"); // tu pool mysql2\n\n// LOGIN\nrouter.post(\"/login\", async (req, res) => {\n  try {\n    const { email, password } = req.body;\n\n    if (!email || !password) {\n      return res.status(400).json({ msg: \"Email y contraseña requeridos\" });\n    }\n\n    // Buscar usuario por email\n    const [rows] = await db.execute(\n      `SELECT id_usuario, email, nombre, password, activo\n       FROM usuarios\n       WHERE email = ?\n       LIMIT 1`,\n      [email]\n    );\n\n    if (!rows.length) {\n      return res.status(401).json({ msg: \"Usuario no existe\" });\n    }\n\n    const user = rows[0];\n\n    if (!user.activo) {\n      return res.status(403).json({ msg: \"Usuario inactivo\" });\n    }\n\n    // Comparar contraseña\n    const match = await bcrypt.compare(password, user.password);\n\n    if (!match) {\n      return res.status(401).json({ msg: \"Contraseña incorrecta\" });\n    }\n\n    // Crear token\n    const token = jwt.sign(\n      {\n        id: user.id_usuario,\n        email: user.email,\n        nombre: user.nombre,\n      },\n      process.env.JWT_SECRET,\n      { expiresIn: \"8h\" }\n    );\n\n    res.json({\n      token,\n      user: {\n        id: user.id_usuario,\n        email: user.email,\n        nombre: user.nombre,\n      },\n    });\n\n  } catch (err) {\n    console.error(err);\n    res.status(500).json({ msg: \"Error en login\" });\n  }\n});\n\nmodule.exports = router;\n"
+        }
+    ]
+}
