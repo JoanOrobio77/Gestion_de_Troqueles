@@ -1,6 +1,7 @@
 # Gestión de Troqueles
 
 Una aplicación web completa para la gestión de troqueles (molds/dies), incluyendo seguimiento de procesos, consumos de materiales, tiempos de producción, máquinas y biblioteca de troqueles.
+<img width="1619" height="806" alt="image" src="https://github.com/user-attachments/assets/8ee3ab1e-d04c-4b55-8619-a4f19934cc20" />
 
 ## Características
 
