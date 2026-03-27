@@ -1,6 +1,6 @@
 # Gestión de Troqueles
 
-Una aplicación web completa para la gestión de troqueles (molds/dies), incluyendo seguimiento de procesos, consumos de materiales, tiempos de producción, máquinas y biblioteca de troqueles.
+Una aplicación web completa para la gestión de troqueles (molds/dies), incluyendo seguimiento de procesos, consumos de materiales, tiempos de producción, máquinas y biblioteca de troqueles. Para la empresa Smurfit Westrock
 <img width="1619" height="806" alt="image" src="https://github.com/user-attachments/assets/8ee3ab1e-d04c-4b55-8619-a4f19934cc20" />
 
 ## Características
@@ -179,3 +179,4 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 ## Contacto
 
 Si tienes preguntas o sugerencias, por favor abre un issue en este repositorio.
+Para mas información contactame al WhatsApp 3128540710
